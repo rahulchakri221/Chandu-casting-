@@ -1,0 +1,1432 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chandu Casting Club | Premier Movie Casting & Talent Agency</title>
+  <meta name="description" content="Chandu Casting Club — Casting Director Chandu. Premier Film & Web Series Casting, Screen Tests, Talent Scouting & Auditions." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cinzel & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            theater: '#08080C',
+            velvet: '#9E0B0F',
+            velvetDark: '#4D0507',
+            gold: '#D4AF37',
+            goldLight: '#F3D97E',
+            charcoal: '#12121A',
+          },
+          fontFamily: {
+            cinema: ['Cinzel', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --gold: #D4AF37;
+      --gold-light: #F7E199;
+      --velvet: #9E0B0F;
+      --theater: #07070A;
+    }
+
+    body {
+      background-color: #07070A;
+      color: #F4F4F6;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Metallic Gold Gradient Text */
+    .text-gold-metallic {
+      background: linear-gradient(135deg, #BF953F 0%, #FCF6BA 35%, #D4AF37 65%, #AA771C 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 4px 28px rgba(212, 175, 55, 0.32);
+    }
+
+    /* Glassmorphic Card */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(22, 22, 32, 0.84), rgba(10, 10, 16, 0.94));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.68);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(212, 175, 55, 0.65);
+      box-shadow: 0 25px 60px rgba(212, 175, 55, 0.16);
+    }
+
+    /* 3D Perspective FPV Tunnel & Theater Architecture */
+    .fpv-viewport {
+      perspective: 1100px;
+      transform-style: preserve-3d;
+    }
+
+    /* Stage 1: Grand Golden Marquee Lobby Doors */
+    .lobby-door-left, .lobby-door-right {
+      background: linear-gradient(135deg, #1a0d06 0%, #2e180a 45%, #120804 100%);
+      border: 2px solid rgba(212, 175, 55, 0.55);
+      box-shadow: inset 0 0 60px rgba(212, 175, 55, 0.2), 0 0 80px rgba(0, 0, 0, 0.95);
+      transition: transform 1.6s cubic-bezier(0.65, 0, 0.35, 1), opacity 1.2s ease 0.6s;
+      will-change: transform, opacity;
+    }
+
+    .lobby-door-left {
+      transform-origin: left center;
+    }
+
+    .lobby-door-right {
+      transform-origin: right center;
+    }
+
+    .lobby-door-left.fly-through {
+      transform: perspective(900px) rotateY(-105deg) scale(1.35);
+      opacity: 0;
+    }
+
+    .lobby-door-right.fly-through {
+      transform: perspective(900px) rotateY(105deg) scale(1.35);
+      opacity: 0;
+    }
+
+    /* FPV Drone Flight Motion (Banking + Forward Rush) */
+    @keyframes fpvDroneFlight {
+      0% {
+        transform: scale(0.45) translateY(35px) rotateZ(-2.5deg);
+        filter: brightness(0.45) blur(2px);
+      }
+      35% {
+        transform: scale(0.68) translateY(14px) rotateZ(1.8deg);
+        filter: brightness(0.75) blur(0.5px);
+      }
+      70% {
+        transform: scale(0.92) translateY(-4px) rotateZ(-0.9deg);
+        filter: brightness(0.95) blur(0px);
+      }
+      100% {
+        transform: scale(1) translateY(0px) rotateZ(0deg);
+        filter: brightness(1) blur(0px);
+      }
+    }
+
+    .cinema-stage-camera {
+      transform: scale(0.45) translateY(35px);
+      opacity: 0;
+      will-change: transform, opacity, filter;
+    }
+
+    .cinema-stage-camera.fly-in {
+      opacity: 1;
+      animation: fpvDroneFlight 3.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Ornate Gold Proscenium Arch Frame */
+    .proscenium-arch {
+      box-shadow:
+        0 0 0 4px #7c5c12,
+        0 0 0 8px #D4AF37,
+        0 0 0 12px #3b0406,
+        0 25px 100px rgba(212, 175, 55, 0.28);
+    }
+
+    /* Realistic Pleated Crimson Velvet Curtains + Gold Tassel Rope */
+    .curtain-panel {
+      background:
+        radial-gradient(ellipse at 50% 20%, rgba(255, 80, 80, 0.14), transparent 70%),
+        repeating-linear-gradient(
+          90deg,
+          #2a0203 0px,
+          #78070a 14px,
+          #b80d13 28px,
+          #660508 42px,
+          #210102 56px
+        );
+      box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.88), 0 0 60px rgba(0, 0, 0, 0.95);
+      transition: transform 2.3s cubic-bezier(0.76, 0, 0.24, 1);
+      will-change: transform;
+    }
+
+    .curtain-left.open {
+      transform: translateX(-93%) skewX(-3deg) scaleX(0.85);
+    }
+
+    .curtain-right.open {
+      transform: translateX(93%) skewX(3deg) scaleX(0.85);
+    }
+
+    /* Top Valance Scalloped Drape */
+    .curtain-valance {
+      background: radial-gradient(ellipse at 50% 0%, #b50d12 0%, #5c0608 70%, #240203 100%);
+      border-bottom: 3px solid #D4AF37;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Screen Reveal & Anamorphic Flare */
+    .screen-content-reveal {
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 1.2s ease, transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .screen-content-reveal.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    @keyframes anamorphicSweep {
+      0% { transform: translateX(-120%) skewX(-25deg); opacity: 0; }
+      40% { opacity: 0.85; }
+      100% { transform: translateX(220%) skewX(-25deg); opacity: 0; }
+    }
+
+    .anamorphic-flare {
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(252, 246, 186, 0.28), rgba(212, 175, 55, 0.45), transparent);
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .anamorphic-flare.active {
+      animation: anamorphicSweep 2.2s ease-out forwards;
+    }
+
+    /* Volumetric Spotlight Beams */
+    .projector-beam {
+      background:
+        conic-gradient(from 162deg at 50% -12%, transparent 0deg, rgba(243, 217, 126, 0.14) 14deg, rgba(212, 175, 55, 0.05) 26deg, transparent 38deg),
+        conic-gradient(from 195deg at 18% -5%, transparent 0deg, rgba(255, 220, 140, 0.08) 12deg, transparent 24deg),
+        conic-gradient(from 145deg at 82% -5%, transparent 0deg, rgba(255, 220, 140, 0.08) 12deg, transparent 24deg);
+      pointer-events: none;
+    }
+
+    /* Cheering Audience Silhouettes & Phone Flashlights */
+    @keyframes crowdCheerJump {
+      0%, 100% { transform: translateY(0px) scaleY(1); }
+      35% { transform: translateY(-9px) scaleY(1.05); }
+      70% { transform: translateY(-3px) scaleY(1.02); }
+    }
+
+    .crowd-animate {
+      animation: crowdCheerJump 1.6s ease-in-out infinite;
+    }
+
+    @keyframes flashlightTwinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.35); }
+    }
+
+    .crowd-light {
+      animation: flashlightTwinkle 1.4s ease-in-out infinite;
+    }
+
+    /* Subtle Film Grain Overlay */
+    .film-grain {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* Gold Shimmer Button */
+    .btn-gold {
+      background: linear-gradient(135deg, #D4AF37 0%, #F3D97E 50%, #B88A1E 100%);
+      color: #08080C;
+      font-weight: 700;
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.35);
+      transition: all 0.3s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(212, 175, 55, 0.58);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-theater pb-16 md:pb-0">
+
+  <!-- ==================== PREMIERE ENTRY SPLASH GATE (UNLOCKS FULL CINEMA BGM & CROWD SFX) ==================== -->
+  <div id="premiereGateOverlay" class="fixed inset-0 z-[100] bg-[#050508]/95 backdrop-blur-2xl flex flex-col items-center justify-center p-6 text-center transition-opacity duration-700">
+    <!-- Decorative Gold Ring & Emblem -->
+    <div class="relative mb-6">
+      <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-2 border-gold/70 p-1.5 shadow-[0_0_60px_rgba(212,175,55,0.4)] animate-pulse bg-charcoal flex items-center justify-center overflow-hidden">
+        <img
+          id="gateLogoImg"
+          src="logo.webp"
+          alt="Chandu Casting Club"
+          class="w-full h-full object-cover rounded-full"
+          onerror="this.style.display='none'; document.getElementById('gateLogoFallback').classList.remove('hidden');"
+        />
+        <i id="gateLogoFallback" class="hidden fa-solid fa-film text-4xl text-gold"></i>
+      </div>
+    </div>
+
+    <span class="text-xs uppercase tracking-[0.35em] text-goldLight font-semibold mb-2">
+      ★ IMAX DOLBY ATMOS EXPERIENCE ★
+    </span>
+    <h1 class="font-cinema text-3xl sm:text-5xl md:text-6xl font-black text-gold-metallic tracking-wider max-w-3xl">
+      CHANDU CASTING CLUB
+    </h1>
+    <p class="mt-3 text-gray-300 text-sm sm:text-base max-w-xl">
+      Step inside the grand cinema premiere. Turn up your volume for the full theatrical entry, crowd cheers & whistles.
+    </p>
+
+    <div class="mt-8 flex flex-col sm:flex-row items-center gap-4">
+      <button
+        onclick="launchPremiereWithSound(true)"
+        class="btn-gold px-8 py-4 rounded-full text-sm sm:text-base flex items-center gap-3 shadow-[0_0_40px_rgba(212,175,55,0.5)] cursor-pointer"
+      >
+        <i class="fa-solid fa-volume-high text-lg"></i>
+        <span>ENTER CINEMA HALL (WITH BGM & CROWD SFX)</span>
+      </button>
+
+      <button
+        onclick="launchPremiereWithSound(false)"
+        class="px-6 py-3.5 rounded-full text-xs sm:text-sm font-semibold border border-gold/40 text-gray-300 hover:text-white hover:border-gold transition cursor-pointer"
+      >
+        Enter Silently
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== STICKY NAVBAR ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-theater/85 backdrop-blur-xl border-b border-gold/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between">
+      <!-- Brand Logo + Title -->
+      <a href="#premiere" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-full overflow-hidden border border-gold/60 bg-charcoal flex items-center justify-center shadow-lg shadow-gold/10">
+          <img
+            id="navLogoImg"
+            src="logo.webp"
+            alt="Chandu Casting Club Logo"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; document.getElementById('navLogoSvg').classList.remove('hidden');"
+          />
+          <!-- Custom Crescent Moon Cinema SVG Fallback matching user's official logo -->
+          <svg id="navLogoSvg" class="hidden w-9 h-9" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="46" fill="#2A2B30" stroke="#D4AF37" stroke-width="4" />
+            <path d="M58 18C38 18 24 33 24 51C24 69 39 82 58 82C45 76 38 64 38 50C38 36 45 24 58 18Z" fill="url(#moonGrad)" />
+            <rect x="60" y="42" width="18" height="12" rx="2" fill="#D4AF37" />
+            <circle cx="65" cy="38" r="4" fill="#D4AF37" />
+            <circle cx="74" cy="38" r="4" fill="#D4AF37" />
+            <path d="M18 76 Q50 88 82 76 L78 86 Q50 96 22 86 Z" fill="#9E0B0F" />
+            <defs>
+              <linearGradient id="moonGrad" x1="24" y1="18" x2="58" y2="82" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FF512F" />
+                <stop offset="0.5" stop-color="#F09819" />
+                <stop offset="1" stop-color="#1FA2FF" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <span class="font-cinema text-base sm:text-lg font-extrabold tracking-wider text-gold-metallic block leading-tight">
+            CHANDU CASTING CLUB
+          </span>
+          <span class="text-[10px] uppercase tracking-[0.22em] text-gray-400 block">
+            Casting Director • Chandu
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-gray-300">
+        <a href="#premiere" class="hover:text-gold transition">Premiere</a>
+        <a href="#director" class="hover:text-gold transition">About Director</a>
+        <a href="#lookbook" class="hover:text-gold transition">Lookbook</a>
+        <a href="#services" class="hover:text-gold transition">Services</a>
+        <a href="#auditions" class="hover:text-gold transition">Auditions</a>
+        <a href="#connect" class="hover:text-gold transition">Contact</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          onclick="openPhotoStudioModal()"
+          title="Load your local photos into the page preview"
+          class="hidden sm:inline-flex items-center gap-2 px-3 py-2 rounded-full text-xs font-semibold border border-gold/40 text-gold hover:bg-gold/10 transition"
+        >
+          <i class="fa-solid fa-images"></i>
+          <span>Load Photos</span>
+        </button>
+        <a
+          href="https://wa.me/917674808090?text=Hello%20Chandu%20Casting%20Club%2C%20I%20would%20like%20to%20connect%20regarding%20auditions%20and%20casting."
+          target="_blank"
+          rel="noopener"
+          class="btn-gold px-4 py-2 rounded-full text-xs sm:text-sm inline-flex items-center gap-2"
+        >
+          <i class="fa-brands fa-whatsapp text-base"></i>
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 1. FPV DRONE CINEMA HALL ENTRY & CURTAIN REVEAL HERO ==================== -->
+  <section id="premiere" class="fpv-viewport relative min-h-screen pt-16 flex flex-col justify-between overflow-hidden bg-theater select-none">
+    <!-- Volumetric Projector Light Beams & Golden Dust Canvas -->
+    <div class="projector-beam absolute inset-0 z-10"></div>
+    <canvas id="dustCanvas" class="absolute inset-0 w-full h-full z-10 pointer-events-none"></canvas>
+
+    <!-- Grand Lobby Double Doors (Part open as FPV drone flies inside from outside) -->
+    <div id="lobbyDoorsLayer" class="absolute inset-0 z-30 flex pointer-events-none">
+      <div id="lobbyDoorLeft" class="lobby-door-left w-1/2 h-full flex items-center justify-end pr-6">
+        <div class="w-3 h-36 rounded-full bg-gradient-to-b from-goldLight via-gold to-amber-800 shadow-[0_0_25px_rgba(212,175,55,0.8)]"></div>
+      </div>
+      <div id="lobbyDoorRight" class="lobby-door-right w-1/2 h-full flex items-center justify-start pl-6">
+        <div class="w-3 h-36 rounded-full bg-gradient-to-b from-goldLight via-gold to-amber-800 shadow-[0_0_25px_rgba(212,175,55,0.8)]"></div>
+      </div>
+    </div>
+
+    <!-- Theater Hall Balconies & Side Wall Sconces Glow -->
+    <div class="absolute inset-0 z-0 pointer-events-none" style="background: radial-gradient(circle at 50% 42%, rgba(212, 175, 55, 0.18) 0%, rgba(158, 11, 15, 0.16) 44%, #07070A 86%);"></div>
+
+    <!-- Top Theater Marquee / Curtain Valance -->
+    <div class="curtain-valance relative z-30 w-full py-2.5 px-4 text-center flex items-center justify-between">
+      <div class="hidden sm:flex items-center gap-2 text-xs text-goldLight/90 font-semibold tracking-widest uppercase">
+        <span class="w-2 h-2 rounded-full bg-gold animate-ping"></span>
+        <span>DOLBY ATMOS • IMAX PREMIERE</span>
+      </div>
+      <div class="mx-auto font-cinema text-xs sm:text-sm tracking-[0.28em] text-goldLight font-bold uppercase">
+        ★ CHANDU CASTING CLUB PREMIERE ★
+      </div>
+      <div class="flex items-center gap-2">
+        <button
+          id="soundToggleBtn"
+          onclick="toggleTheaterAudio()"
+          class="px-3 py-1 rounded-full bg-black/60 border border-gold/50 text-goldLight text-xs font-medium hover:bg-gold hover:text-theater transition flex items-center gap-1.5 cursor-pointer"
+        >
+          <i id="soundIcon" class="fa-solid fa-volume-xmark"></i>
+          <span id="soundLabel">Sound Off</span>
+        </button>
+        <button
+          onclick="replayPremiereIntro()"
+          class="px-3 py-1 rounded-full bg-black/60 border border-gold/50 text-goldLight text-xs font-medium hover:bg-gold hover:text-theater transition flex items-center gap-1.5 cursor-pointer"
+        >
+          <i class="fa-solid fa-rotate-right"></i>
+          <span class="hidden sm:inline">Replay</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main FPV Camera Stage & Ornate Proscenium Cinema Screen -->
+    <div class="relative z-20 flex-1 flex items-center justify-center px-3 sm:px-8 py-6">
+      <div id="cinemaStageCamera" class="cinema-stage-camera proscenium-arch relative w-full max-w-6xl rounded-2xl bg-[#0c0c12] overflow-hidden">
+        
+        <!-- Crimson Velvet Curtains (Parting from center to both corners) -->
+        <div id="curtainLeft" class="curtain-panel curtain-left absolute top-0 bottom-0 left-0 w-1/2 z-30 border-r-2 border-gold/70 flex items-center justify-end pr-4">
+          <div class="w-2 h-28 rounded-full bg-gradient-to-b from-goldLight via-gold to-amber-700 shadow-[0_0_20px_rgba(212,175,55,0.8)]"></div>
+        </div>
+        <div id="curtainRight" class="curtain-panel curtain-right absolute top-0 bottom-0 right-0 w-1/2 z-30 border-l-2 border-gold/70 flex items-center justify-start pl-4">
+          <div class="w-2 h-28 rounded-full bg-gradient-to-b from-goldLight via-gold to-amber-700 shadow-[0_0_20px_rgba(212,175,55,0.8)]"></div>
+        </div>
+
+        <!-- Stage Flight Telemetry / Status Badge (Visible during drone fly-in) -->
+        <div id="fpvStatusBadge" class="absolute inset-0 z-40 flex flex-col items-center justify-center pointer-events-none transition-opacity duration-700">
+          <span class="px-4 py-1.5 rounded-full bg-black/80 border border-gold/60 text-goldLight text-xs tracking-[0.28em] uppercase mb-3 shadow-lg">
+            Flying Into Cinema Auditorium...
+          </span>
+          <h2 class="font-cinema text-2xl sm:text-4xl md:text-5xl font-black text-white tracking-widest text-center px-4 drop-shadow-[0_4px_20px_rgba(0,0,0,0.95)]">
+            THE CURTAINS ARE OPENING
+          </h2>
+        </div>
+
+        <!-- Wide IMAX Cinema Screen Showcase (Revealed after curtains open) -->
+        <div id="screenRevealContent" class="screen-content-reveal relative z-20 p-5 sm:p-10 lg:p-12 film-grain" style="background: radial-gradient(circle at 72% 35%, rgba(212, 175, 55, 0.28) 0%, rgba(22, 18, 16, 0.96) 58%, #09090D 100%);">
+          <!-- Anamorphic Lens Flare Sweep -->
+          <div id="anamorphicFlare" class="anamorphic-flare"></div>
+
+          <!-- Subtle Filmstrip Decorative Top & Bottom Bars -->
+          <div class="absolute top-0 left-0 right-0 h-3 bg-repeat-x opacity-35" style="background-image: linear-gradient(90deg, #D4AF37 50%, transparent 50%); background-size: 18px 100%;"></div>
+          <div class="absolute bottom-0 left-0 right-0 h-3 bg-repeat-x opacity-35" style="background-image: linear-gradient(90deg, #D4AF37 50%, transparent 50%); background-size: 18px 100%;"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Left Side: Casting Director Chandu Dynamic Entry Frame (Cycles through uploaded portraits) -->
+            <div class="lg:col-span-5 flex flex-col items-center">
+              <div class="relative w-64 sm:w-72 md:w-80 aspect-[3/4] rounded-2xl overflow-hidden border-2 border-gold/80 shadow-[0_15px_55px_rgba(212,175,55,0.28)] group bg-charcoal">
+                <img
+                  id="heroDirectorImg"
+                  src="chandu-1.jpg"
+                  alt="Casting Director Chandu"
+                  class="w-full h-full object-cover object-top transition-all duration-700 group-hover:scale-105"
+                  onerror="this.src='https://placehold.co/600x800/14141E/D4AF37?text=Casting+Director+Chandu+(chandu-1.jpg)'"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent"></div>
+                <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+                  <div>
+                    <span class="text-[10px] uppercase tracking-widest text-gold font-bold block">Founder & Chief</span>
+                    <span class="font-cinema text-lg font-extrabold text-white tracking-wide">CHANDU</span>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-md bg-velvet text-[10px] font-bold uppercase tracking-wider text-white border border-gold/40">
+                    Casting Director
+                  </span>
+                </div>
+              </div>
+              <!-- Slide Indicator Dots -->
+              <div id="heroSlideDots" class="flex items-center gap-2 mt-3">
+                <span class="w-5 h-1.5 rounded-full bg-gold transition-all"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-gold/40 transition-all"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-gold/40 transition-all"></span>
+              </div>
+            </div>
+
+            <!-- Right Side: Official Logo + Blockbuster Title + Services Summary + CTAs -->
+            <div class="lg:col-span-7 text-center lg:text-left space-y-5">
+              <!-- Official Crescent Moon Logo Display -->
+              <div class="inline-flex items-center gap-4 bg-black/55 border border-gold/40 rounded-2xl p-2.5 pr-5 shadow-lg">
+                <div class="w-16 h-16 rounded-xl overflow-hidden bg-[#222328] flex items-center justify-center border border-gold/60">
+                  <img
+                    id="heroLogoImg"
+                    src="logo.webp"
+                    alt="Chandu Casting Club Emblem"
+                    class="w-full h-full object-cover"
+                    onerror="this.style.display='none'; document.getElementById('heroLogoSvg').classList.remove('hidden');"
+                  />
+                  <svg id="heroLogoSvg" class="hidden w-14 h-14" viewBox="0 0 100 100" fill="none">
+                    <circle cx="50" cy="50" r="45" fill="#2A2B30" stroke="#D4AF37" stroke-width="4" />
+                    <path d="M58 18C38 18 24 33 24 51C24 69 39 82 58 82C45 76 38 64 38 50C38 36 45 24 58 18Z" fill="url(#heroMoonGrad)" />
+                    <rect x="60" y="42" width="18" height="12" rx="2" fill="#D4AF37" />
+                    <circle cx="65" cy="38" r="4" fill="#D4AF37" />
+                    <circle cx="74" cy="38" r="4" fill="#D4AF37" />
+                    <path d="M18 76 Q50 88 82 76 L78 86 Q50 96 22 86 Z" fill="#9E0B0F" />
+                    <defs>
+                      <linearGradient id="heroMoonGrad" x1="24" y1="18" x2="58" y2="82" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#FF512F" />
+                        <stop offset="0.5" stop-color="#F09819" />
+                        <stop offset="1" stop-color="#1FA2FF" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </div>
+                <div class="text-left">
+                  <span class="text-xs uppercase tracking-[0.22em] text-goldLight font-semibold block">Official Casting House</span>
+                  <span class="text-xs text-gray-300">Hyderabad • Pan-India Cinema</span>
+                </div>
+              </div>
+
+              <div>
+                <h1 class="font-cinema text-3xl sm:text-5xl lg:text-6xl font-black tracking-wide text-gold-metallic leading-tight">
+                  CHANDU CASTING CLUB
+                </h1>
+                <p class="mt-2 text-xs sm:text-sm uppercase tracking-[0.24em] text-goldLight font-semibold">
+                  Casting Director: Chandu • Discovering The Next Big Screen Icons
+                </p>
+              </div>
+
+              <p class="text-gray-300 text-sm sm:text-base max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                From major feature films and web series to pan-India talent discovery, we bridge extraordinary actors with visionary filmmakers.
+              </p>
+
+              <!-- Quick Badges -->
+              <div class="flex flex-wrap justify-center lg:justify-start gap-2 text-xs">
+                <span class="px-3 py-1.5 rounded-full bg-white/5 border border-gold/35 text-goldLight">Film & Web Series Casting</span>
+                <span class="px-3 py-1.5 rounded-full bg-white/5 border border-gold/35 text-goldLight">Screen Tests & Auditions</span>
+                <span class="px-3 py-1.5 rounded-full bg-white/5 border border-gold/35 text-goldLight">Fresh Talent Scouting</span>
+              </div>
+
+              <!-- Primary Hero Buttons -->
+              <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                <a
+                  href="https://wa.me/917674808090?text=Hello%20Chandu%20Casting%20Club%2C%20I%20want%20to%20apply%20for%20upcoming%20auditions."
+                  target="_blank"
+                  rel="noopener"
+                  class="btn-gold px-6 py-3.5 rounded-full text-sm inline-flex items-center gap-2.5"
+                >
+                  <i class="fa-brands fa-whatsapp text-lg"></i>
+                  <span>Send Audition Profile</span>
+                </a>
+                <a
+                  href="https://www.instagram.com/chandu_casting_director?hvrq=bnB6aXA0cDZwbnMx"
+                  target="_blank"
+                  rel="noopener"
+                  class="px-5 py-3.5 rounded-full text-sm font-semibold border border-gold/50 text-white hover:bg-gold/15 transition inline-flex items-center gap-2"
+                >
+                  <i class="fa-brands fa-instagram text-pink-400 text-base"></i>
+                  <span>@chandu_casting_director</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cheering Theater Audience Silhouettes + Waving Phone Lights Foreground -->
+    <div class="relative z-20 w-full h-16 sm:h-24 overflow-hidden pointer-events-none">
+      <!-- Waving Fan Flashlights in the Dark Hall -->
+      <div class="absolute inset-x-0 bottom-6 flex justify-around px-8">
+        <span class="crowd-light w-2 h-2 rounded-full bg-goldLight shadow-[0_0_12px_#F3D97E]"></span>
+        <span class="crowd-light w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_10px_#fff]" style="animation-delay: 0.3s"></span>
+        <span class="crowd-light w-2 h-2 rounded-full bg-gold shadow-[0_0_12px_#D4AF37]" style="animation-delay: 0.7s"></span>
+        <span class="crowd-light w-1.5 h-1.5 rounded-full bg-goldLight shadow-[0_0_10px_#F3D97E]" style="animation-delay: 0.2s"></span>
+        <span class="crowd-light w-2 h-2 rounded-full bg-white shadow-[0_0_12px_#fff]" style="animation-delay: 0.9s"></span>
+        <span class="crowd-light w-1.5 h-1.5 rounded-full bg-gold shadow-[0_0_10px_#D4AF37]" style="animation-delay: 0.5s"></span>
+      </div>
+
+      <svg class="w-full h-full crowd-animate" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path
+          fill="#030306"
+          d="M0,120 L0,70 Q20,38 40,72 Q65,28 88,68 Q112,42 135,74 Q165,25 190,70 Q220,45 245,76 Q275,28 305,68 Q335,40 360,74 Q395,22 425,70 Q455,48 480,74 Q510,26 540,68 Q575,44 605,74 Q640,22 670,70 Q705,42 735,74 Q770,25 805,68 Q835,46 865,74 Q900,28 935,68 Q965,40 995,74 Q1030,24 1065,70 Q1100,44 1130,74 Q1165,26 1200,68 Q1235,46 1265,74 Q1300,28 1335,68 Q1375,42 1410,72 L1440,64 L1440,120 Z"
+        />
+      </svg>
+      <div class="absolute bottom-2 inset-x-0 text-center">
+        <a href="#director" class="pointer-events-auto inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.25em] text-gold/90 hover:text-gold transition">
+          <span>Scroll Down</span>
+          <i class="fa-solid fa-chevron-down animate-bounce"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. ABOUT CASTING DIRECTOR CHANDU ==================== -->
+  <section id="director" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <!-- Dual Editorial Frames -->
+      <div class="lg:col-span-6 relative">
+        <div class="grid grid-cols-12 gap-4 items-end">
+          <div class="col-span-7 rounded-2xl overflow-hidden border border-gold/40 shadow-2xl bg-charcoal">
+            <img
+              id="aboutImgPrimary"
+              src="chandu-3.jpg"
+              alt="Casting Director Chandu Red Jacket"
+              class="w-full h-[380px] sm:h-[440px] object-cover object-top"
+              onerror="this.src='https://placehold.co/600x800/161622/D4AF37?text=Chandu+Portrait+(chandu-3.jpg)'"
+            />
+          </div>
+          <div class="col-span-5 rounded-2xl overflow-hidden border border-gold/40 shadow-2xl bg-charcoal mb-6">
+            <img
+              id="aboutImgSecondary"
+              src="chandu-8.jpg"
+              alt="Casting Director Chandu Monochrome"
+              class="w-full h-[290px] sm:h-[340px] object-cover object-top"
+              onerror="this.src='https://placehold.co/500x700/111118/D4AF37?text=Director+Vision+(chandu-8.jpg)'"
+            />
+          </div>
+        </div>
+        <!-- Floating Experience Badge -->
+        <div class="glass-card rounded-2xl p-4 sm:p-5 max-w-xs mt-4 sm:-mt-10 sm:ml-6 relative z-10 border-gold/50">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-velvet flex items-center justify-center text-gold text-xl">
+              <i class="fa-solid fa-clapperboard"></i>
+            </div>
+            <div>
+              <p class="font-cinema text-sm font-bold text-goldLight">CHANDU CASTING CLUB</p>
+              <p class="text-xs text-gray-300">Precision Casting for Cinema & OTT</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bio & Vision -->
+      <div class="lg:col-span-6 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-velvet/30 border border-velvet text-goldLight text-xs uppercase tracking-widest font-semibold">
+          <i class="fa-solid fa-film"></i>
+          <span>Meet The Casting Director</span>
+        </div>
+
+        <h2 class="font-cinema text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
+          Turning Raw Talent Into <span class="text-gold-metallic">Unforgettable Screen Presence</span>
+        </h2>
+
+        <p class="text-gray-300 text-base leading-relaxed">
+          Led by <strong class="text-white">Casting Director Chandu</strong>, Chandu Casting Club is dedicated to discovering authentic performers, charismatic leads, and powerful character artists for Telugu and Pan-Indian cinema.
+        </p>
+
+        <p class="text-gray-400 text-sm sm:text-base leading-relaxed">
+          Whether you are an aspiring actor stepping in front of the camera for your very first screen test or a production house searching for the exact face to bring a script alive, our studio provides transparent auditions, professional workshops, and end-to-end artist coordination.
+        </p>
+
+        <!-- Key Highlights Grid -->
+        <div class="grid grid-cols-3 gap-4 pt-2">
+          <div class="glass-card rounded-xl p-4 text-center">
+            <span class="font-cinema text-xl sm:text-2xl font-extrabold text-gold block">100%</span>
+            <span class="text-xs text-gray-400 mt-1 block">Genuine Auditions</span>
+          </div>
+          <div class="glass-card rounded-xl p-4 text-center">
+            <span class="font-cinema text-xl sm:text-2xl font-extrabold text-gold block">Pan-India</span>
+            <span class="text-xs text-gray-400 mt-1 block">Talent Network</span>
+          </div>
+          <div class="glass-card rounded-xl p-4 text-center">
+            <span class="font-cinema text-xl sm:text-2xl font-extrabold text-gold block">Films & OTT</span>
+            <span class="text-xs text-gray-400 mt-1 block">End-to-End Casting</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. DIRECTOR'S LOOKBOOK & GALLERY ==================== -->
+  <section id="lookbook" class="py-20 px-4 sm:px-6 lg:px-8 bg-charcoal/50 border-y border-gold/15">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold block mb-2">Portfolio & Frames</span>
+          <h2 class="font-cinema text-3xl sm:text-4xl font-bold text-white">
+            Director's <span class="text-gold-metallic">Studio Lookbook</span>
+          </h2>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterGallery('all', this)" class="gallery-filter-btn active px-4 py-2 rounded-full text-xs font-semibold bg-gold text-theater transition">
+            All Frames
+          </button>
+          <button onclick="filterGallery('signature', this)" class="gallery-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/5 text-gray-300 border border-gold/25 hover:border-gold transition">
+            Signature Red
+          </button>
+          <button onclick="filterGallery('director', this)" class="gallery-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/5 text-gray-300 border border-gold/25 hover:border-gold transition">
+            On-Set Style
+          </button>
+          <button onclick="filterGallery('monochrome', this)" class="gallery-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/5 text-gray-300 border border-gold/25 hover:border-gold transition">
+            Editorial
+          </button>
+        </div>
+      </div>
+
+      <!-- Gallery Grid (Mapped to chandu-1.jpg through chandu-9.jpg) -->
+      <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Item 1 -->
+        <div class="gallery-item glass-card rounded-2xl overflow-hidden group cursor-pointer" data-category="signature" onclick="openLightbox('chandu-1.jpg', 'Casting Director Chandu — Premiere Look')">
+          <div class="aspect-[3/4] overflow-hidden relative">
+            <img data-photo-slot="chandu-1.jpg" src="chandu-1.jpg" alt="Chandu Look 1" class="w-full h-full object-cover object-top transition duration-500 group-hover:scale-105" onerror="this.src='https://placehold.co/600x800/14141E/D4AF37?text=chandu-1.jpg'" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-5">
+              <span class="font-cinema text-sm text-goldLight font-bold">Premiere Red Edition</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="gallery-item glass-card rounded-2xl overflow-hidden group cursor-pointer" data-category="director" onclick="openLightbox('chandu-2.jpg', 'Casting Director Chandu — Olive Studio Frame')">
+          <div class="aspect-[3/4] overflow-hidden relative">
+            <img data-photo-slot="chandu-2.jpg" src="chandu-2.jpg" alt="Chandu Look 2" class="w-full h-full object-cover object-top transition duration-500 group-hover:scale-105" onerror="this.src='https://placehold.co/600x800/14141E/D4AF37?text=chandu-2.jpg'" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-5">
+              <span class="font-cinema text-sm text-goldLight font-bold">Director's Chair Frame</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="gallery-item glass-card rounded-2xl overflow-hidden group cursor-pointer" data-category="signature" onclick="openLightbox('chandu-9.jpg', 'Casting Director Chandu — On-Set Direction')">
+          <div class="aspect-[3/4] overflow-hidden relative">
+            <img data-photo-slot="chandu-9.jpg" src="chandu-9.jpg" alt="Chandu Look 3" class="w-full h-full object-cover object-top transition duration-500 group-hover:scale-105" onerror="this.src='https://placehold.co/600x800/14141E/D4AF37?text=chandu-9.jpg'" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-5">
+              <span class="font-cinema text-sm text-goldLight font-bold">On-Set Stand Frame</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="gallery-item glass-card rounded-2xl overflow-hidden group cursor-pointer" data-category="director" onclick="openLightbox('chandu-6.jpg', 'Casting Director Chandu — Casual Jacket Look')">
+          <div class="aspect-[3/4] overflow-hidden relative">
+            <img data-photo-slot="chandu-6.jpg" src="chandu-6.jpg" alt="Chandu Look 4" class="w-full h-full object-cover object-top transition duration-500 group-hover:scale-105" onerror="this.src='https://placehold.co/600x800/14141E/D4AF37?text=chandu-6.jpg'" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-5">
+              <span class="font-cinema text-sm text-goldLight font-bold">Production Floor Look</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="gallery-item glass-card rounded-2xl overflow-hidden group cursor-pointer" data-category="monochrome" onclick="openLightbox('chandu-8.jpg', 'Casting Director Chandu — Noir Monochrome')">
+          <div class="aspect-[3/4] overflow-hidden relative">
+            <img data-photo-slot="chandu-8.jpg" src="chandu-8.jpg" alt="Chandu Look 5" class="w-full h-full object-cover object-top transition duration-500 group-hover:scale-105" onerror="this.src='https://placehold.co/600x800/14141E/D4AF37?text=chandu-8.jpg'" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-5">
+              <span class="font-cinema text-sm text-goldLight font-bold">Cinema Noir Portrait</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="gallery-item glass-card rounded-2xl overflow-hidden group cursor-pointer" data-category="editorial" onclick="openLightbox('chandu-7.jpg', 'Casting Director Chandu — Studio Editorial')">
+          <div class="aspect-[3/4] overflow-hidden relative">
+            <img data-photo-slot="chandu-7.jpg" src="chandu-7.jpg" alt="Chandu Look 6" class="w-full h-full object-cover object-top transition duration-500 group-hover:scale-105" onerror="this.src='https://placehold.co/600x800/14141E/D4AF37?text=chandu-7.jpg'" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-5">
+              <span class="font-cinema text-sm text-goldLight font-bold">Studio Editorial Frame</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Helper note for local photo setup -->
+      <div class="mt-8 text-center">
+        <button onclick="openPhotoStudioModal()" class="inline-flex items-center gap-2 text-xs text-gold hover:underline">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span>Want to preview your own photos right now without renaming files? Click here to load them live.</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. CASTING & PRODUCTION SERVICES ==================== -->
+  <section id="services" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold block mb-2">What We Offer</span>
+      <h2 class="font-cinema text-3xl sm:text-4xl lg:text-5xl font-bold text-white">
+        Premier <span class="text-gold-metallic">Casting Services</span>
+      </h2>
+      <p class="mt-4 text-gray-400 text-sm sm:text-base">
+        Tailored casting solutions for feature films, OTT web series, commercials, and aspiring screen talent.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Service 1 -->
+      <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-velvet/30 border border-gold/40 flex items-center justify-center text-gold text-xl mb-5">
+            <i class="fa-solid fa-film"></i>
+          </div>
+          <h3 class="font-cinema text-lg font-bold text-white mb-2">Feature Film & Web Series Casting</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            Complete principal, supporting, and ensemble casting tailored to the director's script, tone, and regional authenticity.
+          </p>
+        </div>
+        <a
+          href="https://wa.me/917674808090?text=Hello%20Chandu%20Casting%20Club%2C%20I%20would%20like%20to%20inquire%20about%20Feature%20Film%20%26%20Web%20Series%20Casting."
+          target="_blank"
+          rel="noopener"
+          class="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold hover:text-goldLight"
+        >
+          <span>Inquire Now</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-velvet/30 border border-gold/40 flex items-center justify-center text-gold text-xl mb-5">
+            <i class="fa-solid fa-video"></i>
+          </div>
+          <h3 class="font-cinema text-lg font-bold text-white mb-2">Auditions & Screen Tests</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            Professionally directed look-tests, dialogue readings, and character workshops to bring out peak performance on camera.
+          </p>
+        </div>
+        <a
+          href="https://wa.me/917674808090?text=Hello%20Chandu%20Casting%20Club%2C%20I%20want%20details%20about%20Auditions%20%26%20Screen%20Tests."
+          target="_blank"
+          rel="noopener"
+          class="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold hover:text-goldLight"
+        >
+          <span>Book Audition</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-velvet/30 border border-gold/40 flex items-center justify-center text-gold text-xl mb-5">
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <h3 class="font-cinema text-lg font-bold text-white mb-2">Fresh Talent Scouting</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            Dedicated talent hunts for newcomers, lead heroes, heroines, child artists, and unique faces ready for their big break.
+          </p>
+        </div>
+        <a
+          href="https://wa.me/917674808090?text=Hello%20Chandu%20Casting%20Club%2C%20I%20am%20a%20fresh%20talent%20looking%20to%20register%20my%20profile."
+          target="_blank"
+          rel="noopener"
+          class="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold hover:text-goldLight"
+        >
+          <span>Register Profile</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+
+      <!-- Service 4 -->
+  <!-- ==================== JAVASCRIPT: FPV DRONE ENTRY, CURTAINS, CINEMA BGM & CROWD WHISTLES ==================== -->
+  <script>
+    document.getElementById('yearSpan').textContent = new Date().getFullYear();
+
+    // Hero Screen Photo Rotation List (Updates automatically if user loads custom photos)
+    let heroPhotosList = ['chandu-1.jpg', 'chandu-3.jpg', 'chandu-2.jpg'];
+    let heroSlideIndex = 0;
+    let heroSlideshowTimer = null;
+
+    function startHeroScreenSlideshow() {
+      if (heroSlideshowTimer) clearInterval(heroSlideshowTimer);
+      heroSlideshowTimer = setInterval(() => {
+        heroSlideIndex = (heroSlideIndex + 1) % heroPhotosList.length;
+        const heroImg = document.getElementById('heroDirectorImg');
+        if (heroImg) {
+          heroImg.style.opacity = '0.35';
+          setTimeout(() => {
+            heroImg.src = heroPhotosList[heroSlideIndex];
+            heroImg.style.opacity = '1';
+          }, 250);
+        }
+        const dots = document.querySelectorAll('#heroSlideDots span');
+        dots.forEach((dot, i) => {
+          if (i === heroSlideIndex) {
+            dot.className = 'w-5 h-1.5 rounded-full bg-gold transition-all';
+          } else {
+            dot.className = 'w-1.5 h-1.5 rounded-full bg-gold/40 transition-all';
+          }
+        });
+      }, 3600);
+    }
+
+    // 1. FPV Cinema Hall Entry & Velvet Curtain Sequence
+    let introTimers = [];
+
+    function launchPremiereWithSound(withSound) {
+      const gate = document.getElementById('premiereGateOverlay');
+      gate.style.opacity = '0';
+      setTimeout(() => {
+        gate.style.display = 'none';
+      }, 650);
+
+      audioEnabled = withSound;
+      updateSoundButtonUI();
+      if (audioEnabled) {
+        initAudioContext();
+      }
+      startPremiereSequence();
+    }
+
+    function startPremiereSequence() {
+      introTimers.forEach(clearTimeout);
+      introTimers = [];
+
+      const lobbyLeft = document.getElementById('lobbyDoorLeft');
+      const lobbyRight = document.getElementById('lobbyDoorRight');
+      const lobbyLayer = document.getElementById('lobbyDoorsLayer');
+      const camera = document.getElementById('cinemaStageCamera');
+      const curtainLeft = document.getElementById('curtainLeft');
+      const curtainRight = document.getElementById('curtainRight');
+      const statusBadge = document.getElementById('fpvStatusBadge');
+      const screenContent = document.getElementById('screenRevealContent');
+      const flare = document.getElementById('anamorphicFlare');
+
+      // Reset all layers to closed lobby state
+      lobbyLayer.style.display = 'flex';
+      lobbyLeft.classList.remove('fly-through');
+      lobbyRight.classList.remove('fly-through');
+
+      camera.classList.remove('fly-in');
+      curtainLeft.classList.remove('open');
+      curtainRight.classList.remove('open');
+      screenContent.classList.remove('visible');
+      flare.classList.remove('active');
+      statusBadge.style.opacity = '1';
+
+      // Trigger Rising Tension BGM & Initial Crowd Murmur
+      if (audioEnabled) {
+        playFpvTensionSwell();
+        playCrowdCheeringAndWhistles(5.5, 0.25);
+      }
+
+      // Step 1 (0.15s): Grand Lobby Doors Swing Open & FPV Drone Rushes Inside
+      introTimers.push(setTimeout(() => {
+        lobbyLeft.classList.add('fly-through');
+        lobbyRight.classList.add('fly-through');
+        camera.classList.add('fly-in');
+      }, 150));
+
+      introTimers.push(setTimeout(() => {
+        lobbyLayer.style.display = 'none';
+      }, 1750));
+
+      // Step 2 (2.2s): Crimson Velvet Curtains Sweep Open from Center to Both Corners
+      introTimers.push(setTimeout(() => {
+        statusBadge.style.opacity = '0';
+        curtainLeft.classList.add('open');
+        curtainRight.classList.add('open');
+        if (audioEnabled) {
+          playMassOrchestralHit();
+          playCrowdCheeringAndWhistles(6.0, 0.55);
+          triggerWhistleBurst();
+        }
+      }, 2200));
+
+      // Step 3 (3.0s): IMAX Screen Blockbuster Reveal + Anamorphic Lens Flare + Peak Whistles
+      introTimers.push(setTimeout(() => {
+        screenContent.classList.add('visible');
+        flare.classList.add('active');
+        if (audioEnabled) {
+          triggerWhistleBurst();
+          startMassBgmLoop();
+        }
+        startHeroScreenSlideshow();
+      }, 3000));
+    }
+
+    function replayPremiereIntro() {
+      stopMassBgmLoop();
+      startPremiereSequence();
+    }
+
+    // 2. Procedural Cinematic Theater Audio Engine (Web Audio API: Mass BGM + Crowd Roar + Whistles)
+    let audioEnabled = false;
+    let audioCtx = null;
+    let bgmLoopInterval = null;
+
+    function initAudioContext() {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      } catch (e) {}
+    }
+
+    function updateSoundButtonUI() {
+      const icon = document.getElementById('soundIcon');
+      const label = document.getElementById('soundLabel');
+      if (audioEnabled) {
+        icon.className = 'fa-solid fa-volume-high';
+        label.textContent = 'BGM & SFX On';
+      } else {
+        icon.className = 'fa-solid fa-volume-xmark';
+        label.textContent = 'Sound Off';
+      }
+    }
+
+    function toggleTheaterAudio() {
+      audioEnabled = !audioEnabled;
+      updateSoundButtonUI();
+      if (audioEnabled) {
+        initAudioContext();
+        playMassOrchestralHit();
+        triggerWhistleBurst();
+        startMassBgmLoop();
+      } else {
+        stopMassBgmLoop();
+      }
+    }
+
+    // Rising Drone Whoosh & Orchestral Swell during Fly-In
+    function playFpvTensionSwell() {
+      if (!audioEnabled) return;
+      initAudioContext();
+      const now = audioCtx.currentTime;
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(55, now);
+      osc.frequency.exponentialRampToValueAtTime(165, now + 2.1);
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(180, now);
+      filter.frequency.exponentialRampToValueAtTime(1400, now + 2.1);
+
+      gain.gain.setValueAtTime(0.01, now);
+      gain.gain.linearRampToValueAtTime(0.22, now + 1.9);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 2.3);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 2.3);
+    }
+
+    // Heavy Blockbuster Sub-Bass Boom + Brass Chord Hit at Curtain Opening
+    function playMassOrchestralHit() {
+      if (!audioEnabled) return;
+      initAudioContext();
+      const now = audioCtx.currentTime;
+
+      // 1. Sub-Bass Impact Drop
+      const sub = audioCtx.createOscillator();
+      const subGain = audioCtx.createGain();
+      sub.type = 'sine';
+      sub.frequency.setValueAtTime(130, now);
+      sub.frequency.exponentialRampToValueAtTime(34, now + 2.2);
+
+      subGain.gain.setValueAtTime(0.01, now);
+      subGain.gain.linearRampToValueAtTime(0.55, now + 0.08);
+      subGain.gain.exponentialRampToValueAtTime(0.001, now + 2.5);
+
+      sub.connect(subGain);
+      subGain.connect(audioCtx.destination);
+      sub.start(now);
+      sub.stop(now + 2.5);
+
+      // 2. Heroic Brass Power Chord (D minor / Heroic Fifths)
+      [73.42, 110.0, 146.83, 220.0, 293.66].forEach((freq) => {
+        const brass = audioCtx.createOscillator();
+        const brassFilter = audioCtx.createBiquadFilter();
+        const brassGain = audioCtx.createGain();
+
+        brass.type = 'sawtooth';
+        brass.frequency.setValueAtTime(freq, now);
+
+        brassFilter.type = 'lowpass';
+        brassFilter.frequency.setValueAtTime(400, now);
+        brassFilter.frequency.exponentialRampToValueAtTime(2400, now + 0.35);
+        brassFilter.frequency.exponentialRampToValueAtTime(600, now + 2.8);
+
+        brassGain.gain.setValueAtTime(0.001, now);
+        brassGain.gain.linearRampToValueAtTime(0.09, now + 0.14);
+        brassGain.gain.exponentialRampToValueAtTime(0.0008, now + 3.0);
+
+        brass.connect(brassFilter);
+        brassFilter.connect(brassGain);
+        brassGain.connect(audioCtx.destination);
+        brass.start(now);
+        brass.stop(now + 3.0);
+      });
+    }
+
+    // Realistic Stadium / Cinema Audience Roar & Applause
+    function playCrowdCheeringAndWhistles(durationSec = 5.0, peakVolume = 0.45) {
+      if (!audioEnabled) return;
+      initAudioContext();
+      const now = audioCtx.currentTime;
+      const sampleRate = audioCtx.sampleRate;
+      const length = Math.floor(sampleRate * durationSec);
+      const buffer = audioCtx.createBuffer(1, length, sampleRate);
+      const data = buffer.getChannelData(0);
+
+      // Pink-ish textured crowd noise with applause modulation
+      let b0 = 0, b1 = 0, b2 = 0;
+      for (let i = 0; i < length; i++) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.997 * b0 + white * 0.029;
+        b1 = 0.985 * b1 + white * 0.032;
+        b2 = 0.950 * b2 + white * 0.048;
+        const clapMod = 0.75 + 0.25 * Math.sin(i * 0.0045) * Math.cos(i * 0.011);
+        data[i] = (b0 + b1 + b2 + white * 0.18) * clapMod;
+      }
+
+      const noiseSource = audioCtx.createBufferSource();
+      noiseSource.buffer = buffer;
+
+      const bandpass = audioCtx.createBiquadFilter();
+      bandpass.type = 'bandpass';
+      bandpass.frequency.setValueAtTime(850, now);
+      bandpass.Q.value = 0.65;
+
+      const crowdGain = audioCtx.createGain();
+      crowdGain.gain.setValueAtTime(0.01, now);
+      crowdGain.gain.linearRampToValueAtTime(peakVolume, now + 0.8);
+      crowdGain.gain.setValueAtTime(peakVolume * 0.9, now + durationSec - 1.4);
+      crowdGain.gain.exponentialRampToValueAtTime(0.001, now + durationSec);
+
+      noiseSource.connect(bandpass);
+      bandpass.connect(crowdGain);
+      crowdGain.connect(audioCtx.destination);
+      noiseSource.start(now);
+    }
+
+    // High-Energy Cinema Crowd Whistles ("Eeela" Pitch-Swept Whistles)
+    function playSingleCinemaWhistle(delaySec = 0, basePitch = 2500) {
+      if (!audioEnabled || !audioCtx) return;
+      const start = audioCtx.currentTime + delaySec;
+      const osc = audioCtx.createOscillator();
+      const lfo = audioCtx.createOscillator();
+      const lfoGain = audioCtx.createGain();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(basePitch * 0.82, start);
+      osc.frequency.exponentialRampToValueAtTime(basePitch * 1.18, start + 0.22);
+      osc.frequency.setValueAtTime(basePitch * 1.15, start + 0.55);
+      osc.frequency.exponentialRampToValueAtTime(basePitch * 0.92, start + 0.85);
+
+      // Vibrato trill for authentic finger whistle sound
+      lfo.frequency.setValueAtTime(28, start);
+      lfoGain.gain.setValueAtTime(65, start);
+      lfo.connect(lfoGain);
+      lfoGain.connect(osc.frequency);
+
+      gain.gain.setValueAtTime(0.001, start);
+      gain.gain.linearRampToValueAtTime(0.11, start + 0.08);
+      gain.gain.setValueAtTime(0.09, start + 0.6);
+      gain.gain.exponentialRampToValueAtTime(0.0008, start + 0.9);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(start);
+      lfo.start(start);
+      osc.stop(start + 0.92);
+      lfo.stop(start + 0.92);
+    }
+
+    function triggerWhistleBurst() {
+      playSingleCinemaWhistle(0.05, 2450);
+      playSingleCinemaWhistle(0.28, 2850);
+      playSingleCinemaWhistle(0.65, 2600);
+      playSingleCinemaWhistle(1.05, 3050);
+    }
+
+    // Continuous Rhythmic Mass Cinema Pulse Loop
+    function startMassBgmLoop() {
+      stopMassBgmLoop();
+      let beat = 0;
+      bgmLoopInterval = setInterval(() => {
+        if (!audioEnabled || !audioCtx) return;
+        const now = audioCtx.currentTime;
+
+        // Deep rhythmic cinema pulse
+        const pulse = audioCtx.createOscillator();
+        const pGain = audioCtx.createGain();
+        pulse.type = 'triangle';
+        const noteFreq = beat % 4 === 0 ? 73.42 : beat % 4 === 2 ? 87.31 : 65.41;
+        pulse.frequency.setValueAtTime(noteFreq, now);
+
+        pGain.gain.setValueAtTime(0.001, now);
+        pGain.gain.linearRampToValueAtTime(0.12, now + 0.04);
+        pGain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+
+        pulse.connect(pGain);
+        pGain.connect(audioCtx.destination);
+        pulse.start(now);
+        pulse.stop(now + 0.5);
+
+        beat++;
+      }, 550);
+    }
+
+    function stopMassBgmLoop() {
+      if (bgmLoopInterval) {
+        clearInterval(bgmLoopInterval);
+        bgmLoopInterval = null;
+      }
+    }
+
+    // Initialize Dust Canvas on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      initGoldenDustCanvas();
+    });
+
+    // 2. Synthesized Cinema Bass Drop & Crowd Applause (Web Audio API - zero external MP3 issues)
+    let audioEnabled = false;
+    let audioCtx = null;
+
+    function toggleTheaterAudio() {
+      audioEnabled = !audioEnabled;
+      const icon = document.getElementById('soundIcon');
+      const label = document.getElementById('soundLabel');
+
+      if (audioEnabled) {
+        icon.className = 'fa-solid fa-volume-high';
+        label.textContent = 'Sound On';
+        playCinemaRevealSound();
+      } else {
+        icon.className = 'fa-solid fa-volume-xmark';
+        label.textContent = 'Sound Off';
+      }
+    }
+
+    function playCinemaRevealSound() {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        const now = audioCtx.currentTime;
+
+        // Dramatic Sub-Bass Cinema Boom
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(110, now);
+        osc.frequency.exponentialRampToValueAtTime(36, now + 1.8);
+
+        gain.gain.setValueAtTime(0.01, now);
+        gain.gain.linearRampToValueAtTime(0.35, now + 0.15);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 2.2);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 2.2);
+
+        // Warm Gold Shimmer Chord
+        [261.63, 329.63, 392.0, 523.25].forEach((freq) => {
+          const chime = audioCtx.createOscillator();
+          const chimeGain = audioCtx.createGain();
+          chime.type = 'triangle';
+          chime.frequency.setValueAtTime(freq, now + 0.2);
+          chimeGain.gain.setValueAtTime(0.001, now + 0.2);
+          chimeGain.gain.linearRampToValueAtTime(0.05, now + 0.6);
+          chimeGain.gain.exponentialRampToValueAtTime(0.0008, now + 2.6);
+          chime.connect(chimeGain);
+          chimeGain.connect(audioCtx.destination);
+          chime.start(now + 0.2);
+          chime.stop(now + 2.6);
+        });
+      } catch (e) {
+        // Ignore if browser blocks audio before interaction
+      }
+    }
+
+    // 3. Golden Projector Dust Particles Canvas
+    function initGoldenDustCanvas() {
+      const canvas = document.getElementById('dustCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = canvas.offsetWidth);
+      let height = (canvas.height = canvas.offsetHeight);
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = canvas.offsetWidth;
+        height = canvas.height = canvas.offsetHeight;
+      });
+
+      const particles = Array.from({ length: 48 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2 + 0.6,
+        dx: (Math.random() - 0.5) * 0.35,
+        dy: -Math.random() * 0.35 - 0.1,
+        alpha: Math.random() * 0.6 + 0.2,
+      }));
+
+      function animateDust() {
+        ctx.clearRect(0, 0, width, height);
+        particles.forEach((p) => {
+          p.x += p.dx;
+          p.y += p.dy;
+          if (p.y < 0) p.y = height;
+          if (p.x < 0) p.x = width;
+          if (p.x > width) p.x = 0;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(243, 217, 126, ${p.alpha})`;
+          ctx.fill();
+        });
+        requestAnimationFrame(animateDust);
+      }
+      animateDust();
+    }
+
+    // 4. Gallery Filter
+    function filterGallery(category, btn) {
+      document.querySelectorAll('.gallery-filter-btn').forEach((b) => {
+        b.classList.remove('bg-gold', 'text-theater');
+        b.classList.add('bg-white/5', 'text-gray-300');
+      });
+      btn.classList.remove('bg-white/5', 'text-gray-300');
+      btn.classList.add('bg-gold', 'text-theater');
+
+      document.querySelectorAll('.gallery-item').forEach((item) => {
+        if (category === 'all' || item.dataset.category === category) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+
+    // 5. Lightbox Controls
+    function openLightbox(src, caption) {
+      const modal = document.getElementById('lightboxModal');
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCaption').textContent = caption;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // 6. Live Local Photo & Logo Loader (Lets user test their files immediately in browser)
+    function openPhotoStudioModal() {
+      const modal = document.getElementById('photoStudioModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePhotoStudioModal() {
+      const modal = document.getElementById('photoStudioModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function previewCustomLogo(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const navImg = document.getElementById('navLogoImg');
+      const heroImg = document.getElementById('heroLogoImg');
+      navImg.src = url;
+      navImg.style.display = 'block';
+      document.getElementById('navLogoSvg').classList.add('hidden');
+
+      heroImg.src = url;
+      heroImg.style.display = 'block';
+      document.getElementById('heroLogoSvg').classList.add('hidden');
+    }
+
+    function previewCustomPhotos(event) {
+      const files = Array.from(event.target.files);
+      if (!files.length) return;
+      const urls = files.map((f) => URL.createObjectURL(f));
+
+      heroPhotosList = urls.slice(0, 4);
+      document.getElementById('heroDirectorImg').src = urls[0];
+      if (urls[1]) document.getElementById('aboutImgPrimary').src = urls[1];
+      if (urls[2]) document.getElementById('aboutImgSecondary').src = urls[2];
+
+      const slots = document.querySelectorAll('[data-photo-slot]');
+      slots.forEach((img, idx) => {
+        if (urls[idx]) {
+          img.src = urls[idx];
+        }
+      });
+    }
+
+    // 7. WhatsApp Audition Profile Submission
+    function submitAuditionToWhatsApp(e) {
+      e.preventDefault();
+      const name = document.getElementById('actorName').value.trim();
+      const age = document.getElementById('actorAge').value.trim();
+      const city = document.getElementById('actorCity').value.trim();
+      const category = document.getElementById('actorCategory').value;
+      const link = document.getElementById('actorLink').value.trim() || 'Will share photos/videos directly in chat';
+      const notes = document.getElementById('actorNotes').value.trim() || 'N/A';
+
+      const message =
+        `*CHANDU CASTING CLUB — AUDITION PROFILE*\n\n` +
+        `*Name:* ${name}\n` +
+        `*Age & Gender:* ${age}\n` +
+        `*City:* ${city}\n` +
+        `*Category:* ${category}\n` +
+        `*Portfolio / Instagram:* ${link}\n` +
+        `*Details:* ${notes}`;
+
+      const whatsappUrl = `https://wa.me/917674808090?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank', 'noopener');
+    }
+  </script>
+</body>
+</html>
+```
